@@ -1,0 +1,82 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "API URL for the test APK, for example http://192.168.1.10:4000"
+        required: false
+        default: ""
+
+jobs:
+  apk:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: user_app
+            artifact: chust-elon-user
+            apk_name: chust-elon-user.apk
+          - app: admin_app
+            artifact: chust-elon-admin
+            apk_name: chust-elon-admin.apk
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.38.10
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Install packages
+        working-directory: mobile/${{ matrix.app }}
+        run: flutter pub get
+
+      - name: Analyze
+        working-directory: mobile/${{ matrix.app }}
+        run: flutter analyze
+
+      - name: Test
+        working-directory: mobile/${{ matrix.app }}
+        run: flutter test
+
+      - name: Build APK
+        working-directory: mobile/${{ matrix.app }}
+        env:
+          API_BASE_URL: ${{ github.event.inputs.api_base_url || vars.API_BASE_URL }}
+        run: |
+          if [ -n "$API_BASE_URL" ]; then
+            flutter build apk --release --dart-define=API_BASE_URL="$API_BASE_URL"
+          else
+            flutter build apk --release
+          fi
+
+      - name: Rename APK
+        run: |
+          mkdir -p dist
+          cp "mobile/${{ matrix.app }}/build/app/outputs/flutter-apk/app-release.apk" "dist/${{ matrix.apk_name }}"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/${{ matrix.apk_name }}
+          if-no-files-found: error

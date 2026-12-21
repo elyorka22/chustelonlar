@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Flutter mobile apps
+mobile/backend/node_modules/
+mobile/backend/data/db.json
+mobile/backend/uploads/*
+!mobile/backend/uploads/.gitkeep
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/*.iml
+.idea/
+**/android/local.properties
+**/android/.gradle/

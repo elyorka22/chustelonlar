@@ -2,6 +2,18 @@
 
 Modern classified ads platform for Chust city, Uzbekistan.
 
+## Flutter ilovalar
+
+Android APK GitHub Actions orqali yig'iladi:
+
+- `mobile/user_app` — foydalanuvchi ilovasi
+- `mobile/admin_app` — admin panel
+- `mobile/backend` — Flutter uchun REST API
+
+Repo → **Actions** → **Build APK**. API URL ko'rsatilmasa ilovalar demo rejimda ochiladi.
+
+Batafsil: [mobile/README.md](mobile/README.md)
+
 ## Tech Stack
 
 - **Frontend:** Next.js 16 (App Router), TypeScript, TailwindCSS, Shadcn UI
