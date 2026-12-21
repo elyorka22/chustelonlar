@@ -75,6 +75,7 @@ class _AdDetailScreenState extends State<AdDetailScreen> {
 
   Future<void> reportAd() async {
     if (!await ensureLogin()) return;
+    if (!mounted) return;
     final controller = TextEditingController();
     final reason = await showDialog<String>(
       context: context,

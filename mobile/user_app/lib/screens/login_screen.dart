@@ -112,7 +112,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 context,
                 MaterialPageRoute(builder: (_) => const RegisterScreen()),
               );
-              if (ok == true && mounted) Navigator.pop(context, true);
+              if (!context.mounted) return;
+              if (ok == true) Navigator.pop(context, true);
             },
             child: const Text("Hisobingiz yo'qmi? Ro'yxatdan o'tish"),
           ),

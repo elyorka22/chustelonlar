@@ -125,11 +125,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 TextButton(
                   onPressed: () async {
                     await saveApiBaseUrl(apiController.text);
-                    if (mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('API URL saqlandi')),
-                      );
-                    }
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('API URL saqlandi')),
+                    );
                   },
                   child: const Text('API URL saqlash'),
                 ),
