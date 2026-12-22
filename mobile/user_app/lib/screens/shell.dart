@@ -29,30 +29,47 @@ class _AppShellState extends State<AppShell> {
 
     return Scaffold(
       body: pages[index],
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: primaryBlue,
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const CreateAdScreen()),
-          );
-        },
-        child: const Icon(Icons.add, color: Colors.white),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: BottomAppBar(
-        shape: const CircularNotchedRectangle(),
-        notchMargin: 8,
-        child: SizedBox(
-          height: 60,
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            border: Border(
+              top: BorderSide(color: Color(0xFFF3F4F6)),
+            ),
+          ),
+          padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              _nav(0, Icons.home, 'Bosh sahifa'),
-              _nav(1, Icons.local_offer, 'Chegirmalar'),
-              const SizedBox(width: 40),
-              _nav(3, Icons.map, 'Xarita'),
-              _nav(4, Icons.person, 'Profil'),
+              Expanded(
+                child: _nav(
+                  0,
+                  Icons.home_outlined,
+                  Icons.home,
+                  'Bosh sahifa',
+                ),
+              ),
+              Expanded(
+                child: _nav(
+                  1,
+                  Icons.local_offer_outlined,
+                  Icons.local_offer,
+                  'Chegirmalar',
+                ),
+              ),
+              _createButton(),
+              Expanded(
+                child: _nav(3, Icons.map_outlined, Icons.map, 'Xarita'),
+              ),
+              Expanded(
+                child: _nav(
+                  4,
+                  Icons.person_outline,
+                  Icons.person,
+                  'Profil',
+                ),
+              ),
             ],
           ),
         ),
@@ -60,22 +77,61 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  Widget _nav(int value, IconData icon, String label) {
+  Widget _createButton() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 2),
+      child: Semantics(
+        button: true,
+        label: "E'lon joylash",
+        child: Material(
+          color: primaryBlue,
+          shape: const CircleBorder(),
+          elevation: 3,
+          shadowColor: const Color(0x4D2563EB),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const CreateAdScreen()),
+              );
+            },
+            child: const SizedBox(
+              width: 48,
+              height: 48,
+              child: Icon(Icons.add, color: Colors.white, size: 26),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _nav(int value, IconData icon, IconData activeIcon, String label) {
     final active = index == value;
     return InkWell(
       onTap: () => setState(() => index = value),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: active ? primaryBlue : Colors.grey),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 10,
-              color: active ? primaryBlue : Colors.grey,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              active ? activeIcon : icon,
+              size: 24,
+              color: active ? primaryBlue : const Color(0xFF9CA3AF),
             ),
-          ),
-        ],
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w500,
+                color: active ? primaryBlue : const Color(0xFF9CA3AF),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
